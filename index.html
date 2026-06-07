@@ -1,0 +1,214 @@
+BDINFO
+│
+├── index.html
+├── style.css
+├── script.js
+│
+├── pages
+│   ├── about.html
+│   ├── contact.html
+│   ├── education.html
+│   ├── technology.html
+│   └── jobs.html
+│
+├── assets
+│   ├── images
+│   └── icons
+│
+└── firebase
+    └── config.js
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BDINFO</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<div class="logo">BDINFO</div>
+
+<nav>
+<a href="#">হোম</a>
+<a href="#">শিক্ষা</a>
+<a href="#">প্রযুক্তি</a>
+<a href="#">চাকরি</a>
+<a href="#">যোগাযোগ</a>
+</nav>
+
+<div class="controls">
+<button id="langBtn">English</button>
+<button id="themeBtn">🌙</button>
+</div>
+
+</header>
+
+<section class="hero">
+
+<h1 id="title">
+বাংলাদেশের তথ্যভাণ্ডার
+</h1>
+
+<p id="subtitle">
+শিক্ষা, প্রযুক্তি, চাকরি ও প্রয়োজনীয় তথ্য এক জায়গায়
+</p>
+
+<input
+type="text"
+placeholder="অনুসন্ধান করুন..."
+class="search"
+/>
+
+</section>
+
+<section class="cards">
+
+<div class="card">
+<h2>শিক্ষা</h2>
+<p>সকল শিক্ষা বিষয়ক তথ্য</p>
+</div>
+
+<div class="card">
+<h2>প্রযুক্তি</h2>
+<p>নতুন প্রযুক্তির খবর</p>
+</div>
+
+<div class="card">
+<h2>চাকরি</h2>
+<p>সর্বশেষ চাকরির খবর</p>
+</div>
+
+</section>
+
+<footer>
+
+<p>
+© 2026 BDINFO
+</p>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI;
+}
+
+body{
+background:#f5f5f5;
+color:#222;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px;
+background:#0066ff;
+color:white;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:0 10px;
+}
+
+.hero{
+text-align:center;
+padding:80px 20px;
+}
+
+.hero h1{
+font-size:50px;
+margin-bottom:20px;
+}
+
+.search{
+padding:15px;
+width:80%;
+max-width:600px;
+border-radius:10px;
+border:none;
+margin-top:20px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+padding:40px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:12px;
+box-shadow:0 3px 10px rgba(0,0,0,.1);
+}
+
+footer{
+background:#111;
+color:white;
+padding:30px;
+text-align:center;
+margin-top:50px;
+}
+
+.dark{
+background:#111;
+color:white;
+}
+
+.dark .card{
+background:#222;
+}
+let bn = true;
+
+document.getElementById("langBtn")
+.addEventListener("click",()=>{
+
+if(bn){
+
+title.innerText="Bangladesh Information Hub";
+
+subtitle.innerText=
+"Education, Technology and Jobs in one place";
+
+langBtn.innerText="বাংলা";
+
+}else{
+
+title.innerText="বাংলাদেশের তথ্যভাণ্ডার";
+
+subtitle.innerText=
+"শিক্ষা, প্রযুক্তি, চাকরি ও প্রয়োজনীয় তথ্য এক জায়গায়";
+
+langBtn.innerText="English";
+
+}
+
+bn=!bn;
+
+});
+
+document.getElementById("themeBtn")
+.addEventListener("click",()=>{
+
+document.body.classList.toggle("dark");
+
+});
